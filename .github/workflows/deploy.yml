@@ -1,0 +1,21 @@
+name: Deploy to K8s
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'nginx-chart/**'
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy with Helm
+        run: |
+          cd ~/k8s-project
+          helm upgrade --install nginx ./nginx-chart --namespace default
